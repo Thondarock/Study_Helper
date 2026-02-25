@@ -1,0 +1,567 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #13c8ec;
+  --color-secondary: #7c5dfa;
+  --color-background-light: #f0f5ff;
+  --color-background-dark: #101f22;
+  --font-family-display: "Manrope", sans-serif;
+  --radius-DEFAULT: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-2xl: 3rem;
+  --radius-full: 9999px;
+  --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.06);
+  --shadow-float: 0 20px 50px -5px rgba(19, 200, 236, 0.18);
+  --shadow-glow: 0 0 30px rgba(124, 93, 250, 0.35);
+  --shadow-antigravity: 0 25px 60px -15px rgba(19, 200, 236, 0.2), 0 0 20px rgba(124, 93, 250, 0.08);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(19, 200, 236, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(19, 200, 236, 0.6);
+  }
+}
+
+@keyframes confetti-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-10deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(3deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.5s ease-out both;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.4s ease-out both;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-confetti-pop {
+  animation: confetti-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Stagger animation delays */
+.stagger-1 {
+  animation-delay: 0.05s;
+}
+
+.stagger-2 {
+  animation-delay: 0.1s;
+}
+
+.stagger-3 {
+  animation-delay: 0.15s;
+}
+
+.stagger-4 {
+  animation-delay: 0.2s;
+}
+
+/* === BASE === */
+body {
+  font-family: var(--font-family-display);
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f5ff 30%, #ecfdf5 60%, #f0f9ff 100%);
+  min-height: 100vh;
+  color: #0f172a;
+}
+
+/* === ANTIGRAVITY HOVER CARD === */
+.antigravity-hover {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+.antigravity-hover:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: var(--shadow-antigravity);
+}
+
+.antigravity-card {
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.antigravity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+}
+
+/* === GRADIENT TEXT === */
+.gradient-text {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === GAMIFIED CHECKBOX === */
+.gamified-checkbox {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #cbd5e1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: transparent;
+  position: relative;
+}
+
+.gamified-checkbox:hover {
+  border-color: #22c55e;
+  background: #dcfce7;
+  transform: scale(1.2);
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+}
+
+/* === GLASS CARD === */
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* === VIBRANT GRADIENTS === */
+.gradient-primary {
+  background: linear-gradient(135deg, #13c8ec, #38bdf8);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #7c5dfa, #a78bfa);
+}
+
+.gradient-success {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+}
+
+.gradient-fire {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, #13c8ec 0%, #7c5dfa 50%, #f472b6 100%);
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #13c8ec, #7c5dfa);
+  border-radius: 999px;
+}
+
+/* === AI MARKDOWN OUTPUT === */
+.ai-output h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #7c5dfa;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.ai-output strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.ai-output em {
+  color: #6366f1;
+  font-style: italic;
+}
+
+.ai-output ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin: 0.4rem 0;
+}
+
+.ai-output li {
+  margin-bottom: 0.25rem;
+}
+
+.ai-output p {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+/* === APPRECIATION POPUP === */
+.appreciation-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  animation: confetti-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.appreciation-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  z-index: 99;
+  animation: fadeIn 0.3s ease-out both;
+}
+
+/* === DARK MODE === */
+.dark body {
+  background: linear-gradient(135deg, #0a0f1a 0%, #111827 50%, #0d1117 100%);
+  color: #e2e8f0;
+}
+
+/* Dark cards */
+.dark .bg-white {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-\[\#f0f5ff\] {
+  background-color: #0a0f1a !important;
+}
+
+.dark .bg-\[\#f6f8f8\] {
+  background-color: #0a0f1a !important;
+}
+
+/* Dark text */
+.dark .text-slate-900 {
+  color: #f1f5f9 !important;
+}
+
+.dark .text-slate-800 {
+  color: #e2e8f0 !important;
+}
+
+.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-slate-500 {
+  color: #64748b !important;
+}
+
+.dark .text-slate-400 {
+  color: #475569 !important;
+}
+
+/* Dark borders */
+.dark .border-slate-100 {
+  border-color: #334155 !important;
+}
+
+.dark .border-slate-200 {
+  border-color: #475569 !important;
+}
+
+.dark .border-slate-50 {
+  border-color: #1e293b !important;
+}
+
+.dark .border-dashed {
+  border-color: #334155 !important;
+}
+
+.dark .border-cyan-100 {
+  border-color: #164e63 !important;
+}
+
+/* Dark inputs */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #475569 !important;
+}
+
+/* Dark shadows */
+.dark [class*="shadow"] {
+  --tw-shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Dark colored backgrounds */
+.dark .bg-purple-50 {
+  background-color: rgba(124, 93, 250, 0.12) !important;
+}
+
+.dark .bg-purple-100 {
+  background-color: rgba(124, 93, 250, 0.15) !important;
+}
+
+.dark .bg-green-50 {
+  background-color: rgba(34, 197, 94, 0.1) !important;
+}
+
+.dark .bg-green-100 {
+  background-color: rgba(34, 197, 94, 0.12) !important;
+}
+
+.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.12) !important;
+}
+
+.dark .bg-orange-50 {
+  background-color: rgba(249, 115, 22, 0.1) !important;
+}
+
+.dark .bg-orange-100 {
+  background-color: rgba(249, 115, 22, 0.12) !important;
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+.dark .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+}
+
+.dark .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+}
+
+.dark .bg-cyan-50 {
+  background-color: rgba(6, 182, 212, 0.1) !important;
+}
+
+.dark .bg-yellow-100 {
+  background-color: rgba(234, 179, 8, 0.12) !important;
+}
+
+.dark .bg-green-500\/5 {
+  background-color: rgba(34, 197, 94, 0.08) !important;
+}
+
+.dark .bg-slate-50\/50 {
+  background-color: rgba(15, 23, 42, 0.5) !important;
+}
+
+.dark .bg-slate-50\/80 {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+}
+
+.dark .bg-\[\#13c8ec\]\/5 {
+  background-color: rgba(19, 200, 236, 0.08) !important;
+}
+
+/* Dark glass card */
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.75);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Dark gamified checkbox */
+.dark .gamified-checkbox {
+  border-color: #475569;
+}
+
+.dark .gamified-checkbox:hover {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.15);
+}
+
+/* Dark AI output */
+.dark .ai-output h2 {
+  color: #a78bfa;
+}
+
+.dark .ai-output strong {
+  color: #f1f5f9;
+}
+
+.dark .ai-output em {
+  color: #818cf8;
+}
+
+/* Dark scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+/* Dark hover states */
+.dark .hover\:bg-slate-50:hover {
+  background-color: #1e293b !important;
+}
+
+.dark .hover\:bg-slate-100:hover {
+  background-color: #334155 !important;
+}
+
+.dark .hover\:bg-white:hover {
+  background-color: #334155 !important;
+}
+
+/* Dark appreciation popup */
+.dark .appreciation-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Dark white text on pomodoro */
+.dark .bg-white\/60 {
+  background-color: rgba(30, 41, 59, 0.6) !important;
+}
+
+/* Smooth transition for theme switching */
+body,
+.bg-white,
+.bg-slate-50,
+.bg-slate-100 {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom thin scrollbar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}

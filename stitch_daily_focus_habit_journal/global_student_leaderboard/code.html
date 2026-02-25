@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Student Leaderboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13c8ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                    boxShadow: {
+                        'antigravity': '0 20px 50px -12px rgba(0, 0, 0, 0.1)',
+                        'glow': '0 0 15px rgba(19, 200, 236, 0.4)',
+                        'fire-glow': '0 0 10px rgba(249, 115, 22, 0.5)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display overflow-x-hidden">
+<!-- Top Navigation -->
+<nav class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-gradient-to-br from-primary to-blue-600 rounded-xl flex items-center justify-center text-white shadow-glow">
+<span class="material-symbols-outlined text-2xl">school</span>
+</div>
+<span class="text-xl font-extrabold tracking-tight">StudyAI</span>
+</div>
+<!-- Nav Links -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors" href="#">Study</a>
+<a class="text-sm font-bold text-primary relative" href="#">
+                        Leaderboard
+                        <span class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"></span>
+</a>
+<a class="text-sm font-semibold text-slate-500 hover:text-primary transition-colors" href="#">Habits</a>
+</div>
+<!-- User & Search -->
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 rounded-full px-4 py-2 gap-2">
+<span class="material-symbols-outlined text-slate-400 text-xl">search</span>
+<input class="bg-transparent border-none outline-none text-sm w-32 focus:w-48 transition-all placeholder-slate-400 dark:text-white focus:ring-0 p-0" placeholder="Search friends..." type="text"/>
+</div>
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden ring-2 ring-white dark:ring-slate-700 shadow-md">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Portrait of a young woman with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDceTK1ne5hdgxg1lpjJPEo3Qg-3hEOQ0K34FZIcpHaEOLExpuYGwjMkbC5ytHIr3nat8akdmLnERhmvbBusEWzVCreeRcv7pXYrSS8ObSlkh5Uh7NXRoXy6g9OwBlzAR9M--lYf865r-5KFzPHg76B356HaamGc5Na6aVQoglznHKXVdQOrL1ke3J3AESxZjNbRIWfp16DxqoWB1m1Nyprq9KwaHow_XiVrlBybKhw9hYxRXiMm9BXj0CqmWI0ZErilZ0ehRqOjDU"/>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow container mx-auto px-4 py-10 max-w-6xl">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-6">
+<div>
+<h1 class="text-4xl md:text-5xl font-black tracking-tight mb-2 bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-400">Global Leaderboard</h1>
+<p class="text-slate-500 dark:text-slate-400 font-medium text-lg">Compete, learn, and rise to the top of the class.</p>
+</div>
+<!-- Filter Toggles -->
+<div class="bg-white dark:bg-slate-800 p-1.5 rounded-full shadow-lg border border-slate-100 dark:border-slate-700 flex">
+<button class="px-6 py-2.5 rounded-full bg-slate-900 dark:bg-primary text-white dark:text-slate-900 text-sm font-bold shadow-md transition-all">This Week</button>
+<button class="px-6 py-2.5 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium transition-all">Month</button>
+<button class="px-6 py-2.5 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm font-medium transition-all">All Time</button>
+</div>
+</div>
+<!-- Leaderboard Card -->
+<div class="relative bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-antigravity overflow-hidden border border-slate-100 dark:border-slate-800 mb-20">
+<!-- Decorative Glow -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-4 px-8 py-6 border-b border-slate-100 dark:border-slate-800 text-xs font-bold text-slate-400 uppercase tracking-wider sticky top-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm z-10">
+<div class="col-span-2 md:col-span-1 text-center">Rank</div>
+<div class="col-span-6 md:col-span-5">Student</div>
+<div class="col-span-2 md:col-span-3 text-right md:text-left">Tasks</div>
+<div class="col-span-2 md:col-span-3 text-right">Streak</div>
+</div>
+<!-- Table Body -->
+<div class="flex flex-col">
+<!-- Rank 1 (Gold) -->
+<div class="group relative grid grid-cols-12 gap-4 px-6 py-5 items-center hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-50 dark:border-slate-800/50">
+<div class="col-span-2 md:col-span-1 flex justify-center">
+<div class="w-8 h-8 flex items-center justify-center bg-yellow-100 text-yellow-600 rounded-full font-bold text-sm">1</div>
+</div>
+<div class="col-span-6 md:col-span-5 flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-yellow-400 to-orange-500">
+<img alt="Top ranked student portrait" class="w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-900" data-alt="Portrait of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUmBowl7WymQATlZeh6WnPME81XqYXkTa5lxlN1d2jI2i8uxleLvxGalqGS3GGOmjFVa4z3hv8-d9IcKDRTFjyF9riv2sUY0KLgFf60XTI2Jd7dRyegxlmkgcDG-avjeRs25P8JiHmV7JV8VOY98JOiVCNEDcnXfMH7XibJ6eF5n_zDsiIJcLSxe7JY4wBxNci-6c--pQnbxzC4UPPcc_uuvSNx3TKl9LEIH-gPqltHRqYYqdq57_HblomybM2l7980wpYhXEt57Q"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-yellow-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-white dark:border-slate-900">👑</div>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 dark:text-white text-base">Sarah Chen</span>
+<span class="text-xs text-slate-500 font-medium">@sarahcodes • Lvl 42</span>
+</div>
+</div>
+<div class="col-span-2 md:col-span-3 text-right md:text-left">
+<span class="font-bold text-slate-700 dark:text-slate-300">248</span>
+<span class="hidden md:inline text-xs text-slate-400 ml-1">tasks</span>
+</div>
+<div class="col-span-2 md:col-span-3 flex justify-end">
+<div class="flex items-center gap-1.5 bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 px-3 py-1.5 rounded-full shadow-fire-glow border border-orange-100 dark:border-orange-900/30">
+<span class="material-symbols-outlined text-lg animate-pulse" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-bold text-sm">64</span>
+</div>
+</div>
+</div>
+<!-- Rank 2 (Silver) -->
+<div class="group relative grid grid-cols-12 gap-4 px-6 py-5 items-center hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-50 dark:border-slate-800/50">
+<div class="col-span-2 md:col-span-1 flex justify-center">
+<div class="w-8 h-8 flex items-center justify-center bg-slate-100 text-slate-600 rounded-full font-bold text-sm">2</div>
+</div>
+<div class="col-span-6 md:col-span-5 flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-slate-300 to-slate-400">
+<img alt="Second ranked student portrait" class="w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-900" data-alt="Portrait of a young man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg9ZSggYCvJprnz7ZJ0G-qxv4WPpZHHVWPz_CCi06--CzLHcu5X6yVCmI5BVGybaag4xWMRVFsvLI-ARM7aFpf1gv4qF6cjTd2mXdeJoYflRtcV-0mab3TQZa5_LJ0FFzHp8IEZefy243o8uzzbMl9O1w3TtDcjQvZ892gKkIoyGNiz1JVefzZ63KdNjoD6N4iCyjFtsyFyWUXuMAqYQ4vKbHYgcJEc9YC8bldqCaEQHe2jJ1AqUTTovHHORbcAkJtDf7lfNTm_Ic"/>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 dark:text-white text-base">Marcus Aurelius</span>
+<span class="text-xs text-slate-500 font-medium">@stoic_study • Lvl 38</span>
+</div>
+</div>
+<div class="col-span-2 md:col-span-3 text-right md:text-left">
+<span class="font-bold text-slate-700 dark:text-slate-300">231</span>
+<span class="hidden md:inline text-xs text-slate-400 ml-1">tasks</span>
+</div>
+<div class="col-span-2 md:col-span-3 flex justify-end">
+<div class="flex items-center gap-1.5 bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 px-3 py-1.5 rounded-full border border-orange-100 dark:border-orange-900/30">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-bold text-sm">52</span>
+</div>
+</div>
+</div>
+<!-- Rank 3 (Bronze) -->
+<div class="group relative grid grid-cols-12 gap-4 px-6 py-5 items-center hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-50 dark:border-slate-800/50">
+<div class="col-span-2 md:col-span-1 flex justify-center">
+<div class="w-8 h-8 flex items-center justify-center bg-orange-100 text-orange-800 rounded-full font-bold text-sm">3</div>
+</div>
+<div class="col-span-6 md:col-span-5 flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-orange-300 to-amber-600">
+<img alt="Third ranked student portrait" class="w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-900" data-alt="Portrait of a serious student looking away" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFawYtrSFC0sRxDFqLqGa6qvBrP5Y4NneOhydPYOUIgbOlTfsR7NNVSFcjDS-u3XfaMEsh1yHTF08Adtqb-YbqCqz8BKLZdPyuk4T98P3QcWv3siw_Zzmh5eUfwgB5wvnAali6G4G75dUYTW5WbtUTgKyCaBLigQ7_SfQURIGt_9t56nUjL9qGWb2I7L0HVjLaIOb5fAY4hlNNni9fvBA4CSD39OrSWzpoqoI2vUhZ3cflGcWIEPfbR7amlxGvOdjzYsde-CfCNMk"/>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 dark:text-white text-base">Elena Fisher</span>
+<span class="text-xs text-slate-500 font-medium">@explorer_e • Lvl 35</span>
+</div>
+</div>
+<div class="col-span-2 md:col-span-3 text-right md:text-left">
+<span class="font-bold text-slate-700 dark:text-slate-300">215</span>
+<span class="hidden md:inline text-xs text-slate-400 ml-1">tasks</span>
+</div>
+<div class="col-span-2 md:col-span-3 flex justify-end">
+<div class="flex items-center gap-1.5 bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 px-3 py-1.5 rounded-full border border-orange-100 dark:border-orange-900/30">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-bold text-sm">48</span>
+</div>
+</div>
+</div>
+<!-- Rank 4 -->
+<div class="group relative grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-50 dark:border-slate-800/50">
+<div class="col-span-2 md:col-span-1 flex justify-center">
+<span class="font-bold text-slate-400 text-sm">4</span>
+</div>
+<div class="col-span-6 md:col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200">
+<img alt="Student portrait" class="w-full h-full rounded-full object-cover" data-alt="Portrait of a smiling man in a white shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUOuqfSsAd_xPjsJsSn7-lb6az523EXO1CuYDxQ0nNrg3ahgEGWAG0hcPvfMdeESwg2FZ9aeaLACEeW9g-RcNlE1_XKmnGeVmje_7LK8rDbqPbFS-pp7odyIBl9JjqNG4xhA9zwT3roou5Dr_D7-5fZ8anBZOh4Suyyp5jxqlgSfO2VJJWwdSDsUY-d0A1JYmPCKKqRQlHucaWA2VtDc8bPUybQcwsPxsgGWVnXHeSf_FB8iIBnHktOzOrp86Rj3C0TnB6plO6vZg"/>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-slate-700 dark:text-slate-200 text-sm">David Kim</span>
+</div>
+</div>
+<div class="col-span-2 md:col-span-3 text-right md:text-left">
+<span class="font-semibold text-slate-600 dark:text-slate-400 text-sm">198</span>
+</div>
+<div class="col-span-2 md:col-span-3 flex justify-end">
+<div class="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-orange-400 text-lg">local_fire_department</span>
+<span class="font-bold text-slate-500 dark:text-slate-400 text-sm">22</span>
+</div>
+</div>
+</div>
+<!-- Highlighted Current User (Rank 5) -->
+<div class="relative grid grid-cols-12 gap-4 px-6 py-4 items-center bg-primary/10 border-l-4 border-primary dark:border-l-primary z-0 my-1">
+<div class="col-span-2 md:col-span-1 flex justify-center">
+<span class="font-black text-primary text-sm">5</span>
+</div>
+<div class="col-span-6 md:col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200 ring-2 ring-primary ring-offset-2 ring-offset-primary/10">
+<img alt="Current user portrait" class="w-full h-full rounded-full object-cover" data-alt="Portrait of a young woman with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADty4wz-2jc4a9MggVY1hQfgFfnnLwu-C1Mge1AMZjS7kJjVauAZca4JUP5V8FiThagTZJRwFya4YWO4oFOczHbSnFC1L2W2ZsqjZG3_Xfyct0fekaDElAxrnxOJ004POvWZEE94gIg8Ek21b3JzZUb2r2ThxFTrvmwZv3fYgspB_6GVoELv9A9MA1IcQoif3gdEjPL47X0ClmKcx3WipNgKw5gzVoZeherv-CgYQXlcu0g8mk-wlM8Vp7-S5CgQDlZDAvPcKokGQ"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 dark:text-white text-sm">You</span>
+<span class="text-[10px] text-primary font-bold uppercase tracking-wide">Top 5%</span>
+</div>
+</div>
+<div class="col-span-2 md:col-span-3 text-right md:text-left">
+<span class="font-bold text-primary text-sm">185</span>
+</div>
+<div class="col-span-2 md:col-span-3 flex justify-end">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-orange-500 text-lg" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-bold text-slate-700 dark:text-slate-200 text-sm">18</span>
+</div>
+</div>
+</div>
+<!-- Rank 6 -->
+<div class="group relative grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-50 dark:border-slate-800/50">
+<div class="col-span-2 md:col-span-1 flex justify-center">
+<span class="font-bold text-slate-400 text-sm">6</span>
+</div>
+<div class="col-span-6 md:col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200">
+<img alt="Student portrait" class="w-full h-full rounded-full object-cover" data-alt="Portrait of a man with a beard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo1fSfpe52o8-KFLUD7rIOfSnG4RiqB_MvHwE8GSPLrMKxa3N0zLZfV3omIuRLl6OOo8g1UftVEVl_cdy7M7U67ufXMr5_WtAn4S7reAE4ApdvB_mRrqJp8kAuPReChWesPTIkdg-iSymjVSFR1WKpIcM48HXoy25psUm11UP2SSAskT8E4sGetIF20NZY5ynsAQzIp9FsLfdFjLE6XC6xNSewGVTTW_K7CK1l8VoTH7zU9KagomhahL-a2q-7qSQAAwrRcgrc9OQ"/>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-slate-700 dark:text-slate-200 text-sm">James Wilson</span>
+</div>
+</div>
+<div class="col-span-2 md:col-span-3 text-right md:text-left">
+<span class="font-semibold text-slate-600 dark:text-slate-400 text-sm">172</span>
+</div>
+<div class="col-span-2 md:col-span-3 flex justify-end">
+<div class="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-orange-400 text-lg">local_fire_department</span>
+<span class="font-bold text-slate-500 dark:text-slate-400 text-sm">12</span>
+</div>
+</div>
+</div>
+<!-- Rank 7 -->
+<div class="group relative grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-50 dark:border-slate-800/50">
+<div class="col-span-2 md:col-span-1 flex justify-center">
+<span class="font-bold text-slate-400 text-sm">7</span>
+</div>
+<div class="col-span-6 md:col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200">
+<img alt="Student portrait" class="w-full h-full rounded-full object-cover" data-alt="Portrait of a young woman smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvnBHXB_5_fcQit5f71NEjd1yw2lu4KJeSNP4AKRBPGBeyjMdNuZJydQJuI8CFOh0nuzMh3NTv3CMNsa7b-HQKmXV36rdafB2HurnMUE5eryW3lZMNvCl14EAwjkvduCa3KDJ6KRNCkvB7LipGVMA4MqYem6N75PPQ40Kn3bDLRRuNkQjEzNZ1XfbUoXvKpZGpGLKQUfKO1-B4ETUupIwQ-In1Yrmd-j-l69MtrVbguZMa_hh6xHc1rjmOmENfpNAa0ujXvFf5rZ0"/>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-slate-700 dark:text-slate-200 text-sm">Linda Wu</span>
+</div>
+</div>
+<div class="col-span-2 md:col-span-3 text-right md:text-left">
+<span class="font-semibold text-slate-600 dark:text-slate-400 text-sm">160</span>
+</div>
+<div class="col-span-2 md:col-span-3 flex justify-end">
+<div class="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-slate-300 text-lg">local_fire_department</span>
+<span class="font-bold text-slate-500 dark:text-slate-400 text-sm">3</span>
+</div>
+</div>
+</div>
+</div>
+<!-- View More / Footer -->
+<div class="p-6 text-center border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+<button class="text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-primary font-bold text-sm flex items-center justify-center gap-2 transition-colors mx-auto">
+                    View full leaderboard
+                    <span class="material-symbols-outlined text-lg">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Floating Bottom Nav for Categories -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
+<div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-slate-200 dark:border-slate-700 shadow-2xl rounded-full p-1.5 flex gap-1">
+<a class="px-5 py-2.5 bg-slate-900 dark:bg-primary rounded-full text-white dark:text-slate-900 text-sm font-bold shadow-md flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+                Global
+            </a>
+<a class="px-5 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full text-sm font-bold transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">group</span>
+                Friends
+            </a>
+<a class="px-5 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full text-sm font-bold transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">school</span>
+                Class
+            </a>
+</div>
+</div>
+</body></html>
